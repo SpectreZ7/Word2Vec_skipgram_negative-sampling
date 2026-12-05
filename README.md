@@ -65,7 +65,7 @@ requirements.txt - dependencies (NumPy; CuPy optional for GPU)
 
 ```bash
 git clone https://github.com/SpectreZ7/Word2Vec_skipgram_negative-sampling.git
-cd Hallucination_Detection
+cd Word2Vec_skipgram_negative-sampling
 pip install -r requirements.txt
 ```
 
@@ -73,7 +73,7 @@ pip install -r requirements.txt
 `requirements.txt`, then re-run `pip install -r requirements.txt`.
 Run `nvidia-smi` and look for `CUDA Version: 12.x` or `11.x` to identify your version.
 
-The text8 dataset (~100 MB) is downloaded automatically on first run.
+The text8 dataset (~100 MB) is included in the repository at `word2vec/dataset/text8.txt`, so no separate download is needed.
 
 ---
 
@@ -101,8 +101,8 @@ Embeddings are saved after each epoch as `word2vec/embeddings_epoch{N}.npy`.
 ## Evaluation
 
 ```bash
-# Evaluate the 3-epoch embeddings (default)
-python word2vec/evaluate.py
+# Evaluate the 3-epoch embeddings
+python word2vec/evaluate.py word2vec/embeddings_epoch3.npy
 
 # Compare with 1-epoch embeddings
 python word2vec/evaluate.py word2vec/embeddings_epoch1.npy
